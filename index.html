@@ -2,14 +2,29 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>웹앱 한 번에 준비 시험</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f6bed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>할 일 목록</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>웹앱 한 번에 준비 시험</h1>
-    <p id="status">준비되었습니다. 앱에서 만들 웹앱을 설명하면 AI가 이 파일들을 채웁니다.</p>
+    <h1>할 일 목록</h1>
+
+    <form id="add-form" autocomplete="off">
+      <label for="new-todo" class="visually-hidden">새 할 일</label>
+      <input id="new-todo" type="text" placeholder="할 일을 입력하세요" maxlength="200" enterkeyhint="done">
+      <button type="submit">추가</button>
+    </form>
+
+    <div class="toolbar">
+      <span id="count" aria-live="polite"></span>
+      <button type="button" id="clear-done" class="link-btn">완료 항목 지우기</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+    <p id="empty" class="empty">아직 할 일이 없습니다. 위에서 추가해 보세요.</p>
   </main>
   <script src="app.js"></script>
 </body>
